@@ -1,0 +1,289 @@
+﻿@using StudentPortal.Models.Accounts
+@model AccountUserCreation
+@{
+}
+
+@{
+    ViewData["Title"] = "Register";
+}
+
+@section Styles {
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+
+    <style>
+        .register-page, .register-page *, .register-page *::before, .register-page *::after {
+            box-sizing: border-box;
+        }
+
+        body.register-body main.container {
+            max-width: 100% !important;
+            padding-left: 0 !important;
+            padding-right: 0 !important;
+        }
+
+        .register-page {
+            min-height: 100%;
+            width: 100%;
+            padding: 2rem 1.5rem 6rem;
+            background-color: #0f0c1d;
+            background-image: radial-gradient(ellipse at 0% 0%, rgba(99,53,182,0.65) 0%, transparent 45%), radial-gradient(ellipse at 100% 0%, rgba(26,68,140,0.55) 0%, transparent 45%), radial-gradient(ellipse at 50% 100%, rgba(196,88,58,0.35) 0%, transparent 50%), radial-gradient(ellipse at 25% 55%, rgba(45,27,105,0.7) 0%, transparent 38%);
+            font-family: 'DM Sans', sans-serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            isolation: isolate;
+        }
+
+            .register-page::before,
+            .register-page::after {
+                content: '';
+                position: absolute;
+                border-radius: 50%;
+                filter: blur(90px);
+                pointer-events: none;
+                z-index: 0;
+            }
+
+            .register-page::before {
+                width: 560px;
+                height: 560px;
+                background: radial-gradient(circle, rgba(139,92,246,0.4), transparent 70%);
+                top: -140px;
+                left: -120px;
+                animation: drift 13s ease-in-out infinite alternate;
+            }
+
+            .register-page::after {
+                width: 420px;
+                height: 420px;
+                background: radial-gradient(circle, rgba(196,88,58,0.35), transparent 70%);
+                bottom: -90px;
+                right: -90px;
+                animation: drift 16s ease-in-out infinite alternate-reverse;
+            }
+
+        @@keyframes drift {
+            from {
+                transform: translate(0, 0) scale(1);
+            }
+
+            to {
+                transform: translate(45px, 35px) scale(1.1);
+            }
+        }
+
+        .register-page .form-card {
+            background: rgba(255,255,255,0.06);
+            backdrop-filter: blur(28px);
+            -webkit-backdrop-filter: blur(28px);
+            border: 1px solid rgba(255,255,255,0.11);
+            border-radius: 20px;
+            padding: 3rem 3.5rem;
+            width: 100%;
+            max-width: 480px;
+            box-shadow: 0 12px 50px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.14);
+            position: relative;
+            z-index: 1;
+            animation: fadeUp 0.55s cubic-bezier(.22,.68,0,1.2) both;
+        }
+
+            .register-page .form-card::before {
+                content: '';
+                position: absolute;
+                top: 0;
+                left: 0;
+                right: 0;
+                height: 2px;
+                border-radius: 20px 20px 0 0;
+                background: linear-gradient(90deg, #8b5cf6 0%, #3b82f6 40%, #c4583a 100%);
+            }
+
+        .register-page .form-title {
+            font-family: 'DM Serif Display', serif;
+            font-size: 2.2rem;
+            color: #ffffff;
+            margin-bottom: 0.3rem;
+            letter-spacing: -0.02em;
+        }
+
+        .register-page .form-subtitle {
+            color: rgba(255,255,255,0.45);
+            font-size: 0.875rem;
+            font-weight: 300;
+            margin-bottom: 2.25rem;
+            letter-spacing: 0.04em;
+        }
+
+        .register-page .name-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .register-page .field-group {
+            margin-bottom: 1.4rem;
+        }
+
+            .register-page .field-group label {
+                display: block;
+                font-size: 0.68rem;
+                font-weight: 500;
+                letter-spacing: 0.13em;
+                text-transform: uppercase;
+                color: rgba(255,255,255,0.55);
+                margin-bottom: 0.5rem;
+            }
+
+            .register-page .field-group input,
+            .register-page .field-group select {
+                width: 100%;
+                border: 1.5px solid rgba(255,255,255,0.12);
+                border-radius: 10px;
+                padding: 0.75rem 1rem;
+                font-family: 'DM Sans', sans-serif;
+                font-size: 0.92rem;
+                color: #fff;
+                background: rgba(255,255,255,0.06);
+                transition: border-color 0.2s, background 0.2s, box-shadow 0.2s;
+                outline: none;
+            }
+
+                .register-page .field-group input::placeholder {
+                    color: rgba(255,255,255,0.25);
+                    font-weight: 300;
+                }
+
+                .register-page .field-group input:focus,
+                .register-page .field-group select:focus {
+                    border-color: rgba(139,92,246,0.7);
+                    background: rgba(139,92,246,0.08);
+                    box-shadow: 0 0 0 3px rgba(139,92,246,0.18);
+                }
+
+                /* Fix dropdown option visibility */
+                .register-page .field-group select option {
+                    color: #000;
+                    background: #fff;
+                }
+
+        .register-page .submit-btn {
+            width: 100%;
+            margin-top: 0.5rem;
+            padding: 0.9rem;
+            background: linear-gradient(135deg, #7c3aed, #4f46e5);
+            color: #fff;
+            border: none;
+            border-radius: 10px;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.8rem;
+            font-weight: 500;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: opacity 0.2s, transform 0.15s, box-shadow 0.2s;
+            box-shadow: 0 4px 20px rgba(124,58,237,0.45);
+        }
+
+            .register-page .submit-btn:hover {
+                opacity: 0.9;
+                transform: translateY(-2px);
+                box-shadow: 0 8px 28px rgba(124,58,237,0.55);
+            }
+
+            .register-page .submit-btn:active {
+                transform: translateY(0);
+            }
+
+        .register-page .login-link {
+            text-align: center;
+            margin-top: 1.6rem;
+            font-size: 0.82rem;
+            color: rgba(255,255,255,0.4);
+        }
+
+            .register-page .login-link a {
+                color: #a78bfa;
+                text-decoration: none;
+                font-weight: 500;
+            }
+
+                .register-page .login-link a:hover {
+                    text-decoration: underline;
+                }
+
+        @@keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @@media (max-width: 576px) {
+            .register-page .form-card {
+                padding: 2.2rem 1.5rem;
+            }
+
+            .register-page .name-row {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+}
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        document.body.classList.add("register-body");
+    });
+</script>
+
+<div class="register-page">
+    <div class="form-card">
+        <h1 class="form-title">Create account</h1>
+        <p class="form-subtitle">Join us — it only takes a moment</p>
+
+        <form asp-action="Usercreation" asp-controller="Account" method="post">
+            <div asp-validation-summary="All" class="text-danger"></div>
+
+            <div class="name-row">
+                <div class="field-group">
+                    <label asp-for="FirstName">First name</label>
+                    <input asp-for="FirstName" type="text" placeholder="Jane" />
+                </div>
+                <div class="field-group">
+                    <label asp-for="LastName">Last name</label>
+                    <input asp-for="LastName" type="text" placeholder="Doe" />
+                </div>
+            </div>
+
+            <div class="field-group">
+                <label asp-for="Email">Email address</label>
+                <input asp-for="Email" type="email" placeholder="jane@example.com" />
+            </div>
+
+            <div class="field-group">
+                <label asp-for="status">Select Role</label>
+                <select asp-for="status">
+                    <option value="">-- Select Role --</option>
+                    <option value="Student">Student</option>
+                    <option value="Lecturer">Lecturer</option>
+                </select>
+            </div>
+
+            <div class="field-group">
+                <label asp-for="Password">Password</label>
+                <input asp-for="Password" type="password" placeholder="Min. 8 characters" />
+            </div>
+
+            <button type="submit" class="submit-btn">Create Account</button>
+        </form>
+
+        <p class="login-link">Already have an account? <a asp-action="Login">Sign in</a></p>
+    </div>
+</div>

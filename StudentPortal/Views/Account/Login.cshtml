@@ -1,0 +1,49 @@
+﻿@using StudentPortal.Models.Accounts
+@model LoginDetails
+
+@{
+    ViewData["Title"] = "Login";
+    // Ensure this view uses the site layout that contains the navbar + footer
+    Layout = "_Layout";
+}
+
+
+<div class="container-fluid min-vh-100 d-flex align-items-center justify-content-center bg-body-tertiary">
+    <div class="bg-body-secondary p-3 rounded shadow-sm" style="width: 100%; max-width: 480px;">
+
+        <h4 class="text-center text-primary-emphasis mb-4 ">User Login Page👋</h4>
+
+        <p class="text-center text-primary-emphasis mb-4">Sign in to continue to your account</p>
+
+        <form asp-action="Login" asp-controller="Account" method="post">
+
+            <div class="mb-3">
+                <label asp-for="Email" class="form-label fw-semibold">Email address</label>
+                <input asp-for="Email" type="email" class="form-control" placeholder="Jane@gmail.com" required>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Password" class="form-label fw-semibold">Password</label>
+                <input asp-for="Password" type="password" class="form-control" placeholder="Type Password" required>
+            </div>
+
+            <div class="d-flex justify-content-evenly align-items-center mb-3">
+                <div class="form-check">
+                    <input class="form-check-input" type="checkbox" id="rememberMe">
+                    <label class="form-check-label" for="rememberMe">Remember me</label>
+                </div>
+                <a href="#" class="text-success small">Forgot password?</a>
+            </div>
+
+            <div class="d-grid">
+                <button type="submit" class="btn btn-success">Login</button>
+            </div>
+
+            <p class="text-center mt-3 small">
+                Don't have an account? <a href="#" class="text-success">Sign up</a>
+            </p>
+
+        </form>
+
+    </div>
+</div>

@@ -1,0 +1,305 @@
+﻿
+@{
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>StudentPortal — Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+    <style>
+        @@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@300;400;500;600&display=swap');
+
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        /* ── PAGE WRAPPER — matches login page aesthetic ── */
+        .dashboard-page {
+          min-height: calc(100vh - 64px);
+          background-color: #faf7f2;
+          background-image:
+            radial-gradient(ellipse at 10% 15%, rgba(196,166,120,0.15) 0%, transparent 50%),
+            radial-gradient(ellipse at 90% 85%, rgba(102,16,242,0.06) 0%, transparent 50%),
+            radial-gradient(ellipse at 50% 50%, rgba(255,255,255,0.9) 0%, transparent 70%);
+          font-family: 'DM Sans', sans-serif;
+          padding: 3rem 1.5rem 4rem;
+          position: relative;
+          overflow: hidden;
+        }
+
+        /* Ambient blobs */
+        .dashboard-page::before,
+        .dashboard-page::after {
+          content: '';
+          position: absolute;
+          border-radius: 50%;
+          pointer-events: none;
+          z-index: 0;
+        }
+        .dashboard-page::before {
+          width: 420px; height: 420px;
+          background: radial-gradient(circle, rgba(196,166,120,0.18), transparent 70%);
+          top: -100px; right: -100px;
+          filter: blur(70px);
+        }
+        .dashboard-page::after {
+          width: 380px; height: 380px;
+          background: radial-gradient(circle, rgba(102,16,242,0.08), transparent 70%);
+          bottom: -80px; left: -80px;
+          filter: blur(70px);
+        }
+
+        /* ── PAGE HEADER ── */
+        .page-header {
+          position: relative;
+          z-index: 1;
+          margin-bottom: 2.5rem;
+        }
+
+        .page-badge {
+          display: inline-flex;
+          align-items: center;
+          gap: 0.4rem;
+          background: rgba(102,16,242,0.07);
+          border: 1px solid rgba(102,16,242,0.15);
+          border-radius: 100px;
+          padding: 0.25rem 0.85rem;
+          font-size: 0.7rem;
+          font-weight: 500;
+          letter-spacing: 0.09em;
+          text-transform: uppercase;
+          color: #6610f2;
+          margin-bottom: 0.75rem;
+        }
+
+        .page-title {
+          font-family: 'DM Serif Display', serif;
+          font-size: 2rem;
+          color: #1a1714;
+          letter-spacing: -0.02em;
+          margin-bottom: 0.3rem;
+        }
+
+        .page-sub {
+          font-size: 0.875rem;
+          color: #9d8c7a;
+          font-weight: 300;
+        }
+
+        .header-divider {
+          height: 1px;
+          background: linear-gradient(90deg, rgba(196,166,120,0.4), transparent);
+          margin-top: 1.5rem;
+        }
+
+        /* ── GRID ── */
+        .cards-grid {
+          position: relative;
+          z-index: 1;
+        }
+
+        /* ── PORTAL CARD ── */
+        .portal-card {
+          background: #ffffff;
+          border: 1px solid rgba(196,166,120,0.22);
+          border-radius: 1rem;
+          padding: 1.75rem 1.5rem;
+          cursor: pointer;
+          position: relative;
+          overflow: hidden;
+          /* RIGHT-TILTING thin shadow */
+          box-shadow:
+            4px 6px 16px rgba(0,0,0,0.07),
+            8px 10px 28px rgba(0,0,0,0.05);
+          transition: transform 0.25s ease, box-shadow 0.25s ease;
+          animation: fadeUp 0.5s cubic-bezier(.22,.68,0,1.2) both;
+          text-decoration: none;
+          display: block;
+        }
+
+        .portal-card:nth-child(1) { animation-delay: 0.05s; }
+        .portal-card:nth-child(2) { animation-delay: 0.10s; }
+        .portal-card:nth-child(3) { animation-delay: 0.15s; }
+        .portal-card:nth-child(4) { animation-delay: 0.20s; }
+        .portal-card:nth-child(5) { animation-delay: 0.25s; }
+        .portal-card:nth-child(6) { animation-delay: 0.30s; }
+
+        .portal-card:hover {
+          transform: translateY(-4px) translateX(2px);
+          box-shadow:
+            6px 10px 24px rgba(0,0,0,0.10),
+            12px 16px 40px rgba(0,0,0,0.07);
+        }
+
+        /* Coloured top accent per card */
+        .portal-card::before {
+          content: '';
+          position: absolute;
+          top: 0; left: 0; right: 0;
+          height: 3px;
+          border-radius: 1rem 1rem 0 0;
+          background: var(--card-accent, linear-gradient(90deg, #c4a678, #6610f2));
+        }
+
+        /* Faint watermark icon in bottom-right */
+        .portal-card .watermark {
+          position: absolute;
+          bottom: -10px; right: -4px;
+          font-size: 5rem;
+          opacity: 0.045;
+          pointer-events: none;
+          line-height: 1;
+        }
+
+        /* Icon box */
+        .card-icon-box {
+          width: 48px; height: 48px;
+          border-radius: 12px;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          font-size: 1.4rem;
+          margin-bottom: 1.1rem;
+          background: var(--icon-bg, rgba(102,16,242,0.07));
+          border: 1px solid var(--icon-border, rgba(102,16,242,0.15));
+        }
+
+        .card-title {
+          font-family: 'DM Serif Display', serif;
+          font-size: 1.1rem;
+          color: #1a1714;
+          margin-bottom: 0.4rem;
+          letter-spacing: -0.01em;
+        }
+
+        .card-desc {
+          font-size: 0.8rem;
+          color: #9d8c7a;
+          font-weight: 300;
+          line-height: 1.5;
+          margin-bottom: 1.1rem;
+        }
+
+        .card-arrow {
+          display: inline-flex;
+          align-items: center;
+          gap: 0.35rem;
+          font-size: 0.72rem;
+          font-weight: 500;
+          letter-spacing: 0.08em;
+          text-transform: uppercase;
+          color: var(--arrow-color, #6610f2);
+          text-decoration: none;
+          transition: gap 0.2s;
+        }
+
+        .portal-card:hover .card-arrow {
+          gap: 0.6rem;
+        }
+
+        /* ── ACCENT THEMES per card ── */
+        .card-course   { --card-accent: linear-gradient(90deg, #6610f2, #4f46e5); --icon-bg: rgba(102,16,242,0.07); --icon-border: rgba(102,16,242,0.18); --arrow-color: #6610f2; }
+        .card-personal { --card-accent: linear-gradient(90deg, #c4a678, #d97706); --icon-bg: rgba(196,166,120,0.12); --icon-border: rgba(196,166,120,0.3);  --arrow-color: #b45309; }
+        .card-results  { --card-accent: linear-gradient(90deg, #059669, #10b981); --icon-bg: rgba(5,150,105,0.07);  --icon-border: rgba(5,150,105,0.2);   --arrow-color: #059669; }
+        .card-bills    { --card-accent: linear-gradient(90deg, #dc2626, #f97316); --icon-bg: rgba(220,38,38,0.07);  --icon-border: rgba(220,38,38,0.18);  --arrow-color: #dc2626; }
+        .card-transcript { --card-accent: linear-gradient(90deg, #0ea5e9, #3b82f6); --icon-bg: rgba(14,165,233,0.07); --icon-border: rgba(14,165,233,0.2);  --arrow-color: #0ea5e9; }
+        .card-admission  { --card-accent: linear-gradient(90deg, #7c3aed, #a855f7); --icon-bg: rgba(124,58,237,0.07); --icon-border: rgba(124,58,237,0.2);  --arrow-color: #7c3aed; }
+
+        @@keyframes fadeUp {
+          from { opacity: 0; transform: translateY(20px); }
+          to   { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="dashboard-page">
+        <div class="container">
+
+            <!-- Page Header -->
+            <div class="page-header">
+                <span class="page-badge">✦ StudentPortal</span>
+                <h1 class="page-title">Student Dashboard</h1>
+                <p class="page-sub">Select a service to get started</p>
+                <p class="page-link"><a asp-action ="Index" asp-controller="Home">Logout</a></p>
+                <div class="header-divider"></div>
+            </div>
+
+            <!-- Cards Grid — 2 rows × 3 cols -->
+            <div class="cards-grid row g-4">
+
+                <!-- 1. Course Registration -->
+                <div class="col-12 col-md-6 col-lg-4">
+                    <a href="#" class="portal-card card-course">
+                        <div class="card-icon-box">📚</div>
+                        <h2 class="card-title">Course Registration</h2>
+                        <p class="card-desc">Browse and register for available courses for the current semester.</p>
+                        <span class="card-arrow">Get started →</span>
+                        <span class="watermark">📚</span>
+                    </a>
+                </div>
+
+                <!-- 2. Personal Details -->
+                <div class="col-12 col-md-6 col-lg-4">
+                    <a href="#" class="portal-card card-personal">
+                        <div class="card-icon-box">👤</div>
+                        <h2 class="card-title">Personal Details</h2>
+                        <p class="card-desc">View and update your personal information and profile settings.</p>
+                        <span class="card-arrow"><a asp-action="Profiles" asp-controller="Portal">View profile →</a> </span>
+                        <span class="watermark">👤</span>
+                    </a>
+                </div>
+
+                <!-- 3. Check Results -->
+                <div class="col-12 col-md-6 col-lg-4">
+                    <a href="#" class="portal-card card-results">
+                        <div class="card-icon-box">📊</div>
+                        <h2 class="card-title">Check Results</h2>
+                        <p class="card-desc">View your semester grades, GPA, and overall academic performance.</p>
+                        <span class="card-arrow">View results →</span>
+                        <span class="watermark">📊</span>
+                    </a>
+                </div>
+
+                <!-- 4. Bills & Fees Payment -->
+                <div class="col-12 col-md-6 col-lg-4">
+                    <a href="#" class="portal-card card-bills">
+                        <div class="card-icon-box">💳</div>
+                        <h2 class="card-title">Bills & Fees Payment</h2>
+                        <p class="card-desc">Check outstanding balances and make secure tuition fee payments.</p>
+                        <span class="card-arrow">Pay now →</span>
+                        <span class="watermark">💳</span>
+                    </a>
+                </div>
+
+                <!-- 5. Transcripts -->
+                <div class="col-12 col-md-6 col-lg-4">
+                    <a href="#" class="portal-card card-transcript">
+                        <div class="card-icon-box">📄</div>
+                        <h2 class="card-title">Transcripts</h2>
+                        <p class="card-desc">Request and download official academic transcripts and records.</p>
+                        <span class="card-arrow">Request →</span>
+                        <span class="watermark">📄</span>
+                    </a>
+                </div>
+
+                <!-- 6. Admission Details -->
+                <div class="col-12 col-md-6 col-lg-4">
+                    <a href="#" class="portal-card card-admission">
+                        <div class="card-icon-box">🎓</div>
+                        <h2 class="card-title">Admission Details</h2>
+                        <p class="card-desc">Review your admission letter, programme, and enrollment information.</p>
+                        <span class="card-arrow">View details →</span>
+                        <span class="watermark">🎓</span>
+                    </a>
+                </div>
+
+            </div><!-- /cards-grid -->
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

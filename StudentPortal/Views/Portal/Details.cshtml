@@ -1,0 +1,177 @@
+﻿@model StudentPortal.Models.StudentPortal.PersonaDetails
+@{
+    ViewData["Title"] = "Complete Account Details";
+}
+
+@section Styles {
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        .form-card {
+            background: #ffffff;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            padding: 40px;
+            margin: 40px auto;
+            max-width: 800px;
+        }
+
+            .form-card h2 {
+                font-weight: 600;
+                color: #1a1a2e;
+                margin-bottom: 8px;
+            }
+
+        .form-subtitle {
+            color: #6c757d;
+            font-size: 14px;
+            margin-bottom: 30px;
+        }
+
+        .section-title {
+            font-size: 14px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #4361ee;
+            border-bottom: 2px solid #e9ecef;
+            padding-bottom: 8px;
+            margin: 24px 0 16px;
+        }
+
+        .form-label {
+            font-size: 13px;
+            font-weight: 500;
+            color: #495057;
+            margin-bottom: 4px;
+        }
+
+        .form-control {
+            border-radius: 8px;
+            border: 1px solid #dee2e6;
+            padding: 10px 14px;
+            font-size: 14px;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+            .form-control:focus {
+                border-color: #4361ee;
+                box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.15);
+            }
+
+            .form-control[readonly] {
+                background-color: #f8f9fa;
+                color: #6c757d;
+                cursor: not-allowed;
+            }
+
+        .readonly-badge {
+            font-size: 10px;
+            background: #e9ecef;
+            color: #6c757d;
+            padding: 2px 6px;
+            border-radius: 4px;
+            margin-left: 6px;
+            vertical-align: middle;
+        }
+
+        .btn-submit {
+            background-color: #4361ee;
+            border: none;
+            border-radius: 8px;
+            padding: 12px 40px;
+            font-size: 15px;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+            transition: background-color 0.2s, transform 0.1s;
+        }
+
+            .btn-submit:hover {
+                background-color: #3451d1;
+                transform: translateY(-1px);
+            }
+
+            .btn-submit:active {
+                transform: translateY(0);
+            }
+    </style>
+}
+
+@* ✅ Content only — no <html>, <head>, <body> tags *@
+<div class="container">
+    <div class="form-card">
+
+        <h2>Complete Account Details</h2>
+        <p class="form-subtitle">Please fill in your personal information to complete your profile.</p>
+
+        <form asp-action="Details" asp-controller="Portal" method="post">
+            <div asp-validation-summary="All" class="alert alert-danger" role="alert"></div>
+
+            <input asp-for="Id" type="hidden" />
+            <input asp-for="UserId" type="hidden" />
+
+            <!-- Personal Info Section -->
+            <div class="section-title">Personal Information</div>
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <label asp-for="Firstname" class="form-label">
+                        First Name <span class="readonly-badge">auto-filled</span>
+                    </label>
+                    <input asp-for="Firstname" type="text" class="form-control" readonly />
+                </div>
+                <div class="col-md-6">
+                    <label asp-for="Lastname" class="form-label">
+                        Last Name <span class="readonly-badge">auto-filled</span>
+                    </label>
+                    <input asp-for="Lastname" type="text" class="form-control" readonly />
+                </div>
+                <div class="col-md-6">
+                    <label asp-for="Email" class="form-label">
+                        Email <span class="readonly-badge">auto-filled</span>
+                    </label>
+                    <input asp-for="Email" type="text" class="form-control" readonly />
+                </div>
+                <div class="col-md-6">
+                    <label asp-for="DOB" class="form-label">Date of Birth</label>
+                    <input asp-for="DOB" type="date" class="form-control" />
+                </div>
+                <div class="col-md-6">
+                    <label asp-for="Phone" class="form-label">Phone Number</label>
+                    <input asp-for="Phone" type="text" class="form-control" placeholder="e.g. +233 24 000 0000" />
+                </div>
+                <div class="col-md-6">
+                    <label asp-for="Nationality" class="form-label">Nationality</label>
+                    <input asp-for="Nationality" type="text" class="form-control" placeholder="e.g. Ghanaian" />
+                </div>
+            </div>
+
+            <!-- Additional Info Section -->
+            <div class="section-title">Additional Information</div>
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <label asp-for="Religion" class="form-label">Religion</label>
+                    <input asp-for="Religion" type="text" class="form-control" placeholder="e.g. Christianity" />
+                </div>
+                <div class="col-md-6">
+                    <label asp-for="Guardian" class="form-label">Guardian Name</label>
+                    <input asp-for="Guardian" type="text" class="form-control" placeholder="Parent/Guardian full name" />
+                </div>
+                <div class="col-12">
+                    <label asp-for="Address" class="form-label">Address</label>
+                    <input asp-for="Address" type="text" class="form-control" placeholder="Enter your residential address" />
+                </div>
+                <div class="col-12">
+                    <label asp-for="Program" class="form-label">Programme Offered</label>
+                    <input asp-for="Program" type="text" class="form-control" placeholder="e.g. BSc Computer Science" />
+                </div>
+            </div>
+
+            <!-- Submit -->
+            <div class="mt-4 text-end">
+                <button type="submit" class="btn btn-primary btn-submit">
+                    Save Details
+                </button>
+            </div>
+
+        </form>
+    </div>
+</div>
